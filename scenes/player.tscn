@@ -266,6 +266,7 @@ height = 26.0
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1239246995]
 script = ExtResource("1_qhqgy")
+DOUBLE_JUMP_VELOCITY = -250.0
 
 [node name="Visuals" type="Node2D" parent="." unique_id=1607833181]
 
