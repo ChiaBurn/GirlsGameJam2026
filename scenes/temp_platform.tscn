@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://qeavq48ircum"]
+
+[ext_resource type="Texture2D" uid="uid://b0tsh0sv3lu3i" path="res://sprites/black_swan_platform.png" id="1_geesh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_geesh"]
+size = Vector2(102, 7)
+
+[node name="TempPlatform" type="AnimatableBody2D" unique_id=813486978]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1365305685]
+texture = ExtResource("1_geesh")
+region_enabled = true
+region_rect = Rect2(12.907, 15.848381, 102.354095, 7.739376)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=361341318]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_geesh")

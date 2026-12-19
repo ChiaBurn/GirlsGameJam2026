@@ -1,19 +1,67 @@
 [gd_scene format=3 uid="uid://bxwvh01qiytew"]
 
 [ext_resource type="PackedScene" uid="uid://5e21k72hdc83" path="res://scenes/player.tscn" id="1_2q6dc"]
+[ext_resource type="Texture2D" uid="uid://b2ogylh6mtkm4" path="res://sprites/test-background.png" id="1_ppgk2"]
+[ext_resource type="PackedScene" uid="uid://qeavq48ircum" path="res://scenes/temp_platform.tscn" id="2_w7c3h"]
+[ext_resource type="PackedScene" uid="uid://1g2hci5kqyxm" path="res://scenes/temp_block.tscn" id="4_2r41h"]
+[ext_resource type="Texture2D" uid="uid://b0tsh0sv3lu3i" path="res://sprites/black_swan_platform.png" id="5_klq6b"]
 
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_g2els"]
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_w7c3h"]
 
 [node name="Level" type="Node2D" unique_id=857548622]
 
+[node name="TestBackground" type="Sprite2D" parent="." unique_id=493168947]
+position = Vector2(259, -100)
+texture = ExtResource("1_ppgk2")
+
 [node name="CharacterBody2D" parent="." unique_id=1239246995 instance=ExtResource("1_2q6dc")]
-position = Vector2(-17, -46)
+position = Vector2(-107, -21)
+JUMP_VELOCITY = -300.0
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1486590841]
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=386785656]
+position = Vector2(0, -33)
+zoom = Vector2(4, 4)
+limit_bottom = 120
+position_smoothing_enabled = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=345533926]
-shape = SubResource("WorldBoundaryShape2D_g2els")
+[node name="Floor" type="StaticBody2D" parent="." unique_id=744674427]
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=386785656]
-position = Vector2(0, -68)
-zoom = Vector2(3, 3)
+[node name="Sprite2D" type="Sprite2D" parent="Floor" unique_id=49005530]
+position = Vector2(900, 1)
+scale = Vector2(30.86169, 0.7895407)
+texture = ExtResource("5_klq6b")
+region_enabled = true
+region_rect = Rect2(13, 16, 102, 7)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1478671236]
+shape = SubResource("WorldBoundaryShape2D_w7c3h")
+
+[node name="TempPlatform" parent="." unique_id=813486978 instance=ExtResource("2_w7c3h")]
+position = Vector2(-261, -135)
+
+[node name="TempPlatform2" parent="." unique_id=287240371 instance=ExtResource("2_w7c3h")]
+position = Vector2(-1, -25)
+
+[node name="TempPlatform3" parent="." unique_id=837565973 instance=ExtResource("2_w7c3h")]
+position = Vector2(-94, -103)
+
+[node name="TempPlatform4" parent="." unique_id=1004520540 instance=ExtResource("2_w7c3h")]
+position = Vector2(146, -98)
+
+[node name="TempPlatform3" parent="TempPlatform4" unique_id=1994091365 instance=ExtResource("2_w7c3h")]
+position = Vector2(-88, 37)
+
+[node name="TempPlatform5" parent="." unique_id=148207559 instance=ExtResource("2_w7c3h")]
+position = Vector2(207, -129)
+
+[node name="TempPlatform6" parent="." unique_id=1200081973 instance=ExtResource("2_w7c3h")]
+position = Vector2(265, -160)
+
+[node name="TempBlock" parent="." unique_id=1434329316 instance=ExtResource("4_2r41h")]
+position = Vector2(-216, -39)
+
+[node name="TempBlock2" parent="." unique_id=583530150 instance=ExtResource("4_2r41h")]
+position = Vector2(-216, -14)
+
+[node name="TempBlock3" parent="." unique_id=1440362410 instance=ExtResource("4_2r41h")]
+position = Vector2(-216, -65)

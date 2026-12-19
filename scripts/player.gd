@@ -8,6 +8,11 @@ extends CharacterBody2D
 @onready var animated_body = $Visuals/Body
 @onready var animated_hair = $Visuals/Hair
 
+# 判定滯空頂點的速度閾值（數值越小，停留在 Frame 2 的時間越短）
+@onready var  APEX_THRESHOLD: float = 80.0
+# 判定高速上升/下落的閾值（可依據你的 JUMP_VELOCITY 與重力微調）
+@onready var  FAST_VERTICAL_SPEED: float = 250.0
+
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
@@ -48,5 +53,26 @@ func update_animation() -> void:
 			animated_body.play("move")
 			animated_hair.play("move")
 	else:
-		pass	
-		
+		update_jump_animation()
+
+
+func update_jump_animation() -> void:	
+	animated_body.play("jump")
+	animated_hair.play("jump")
+	
+	if velocity.y < -FAST_VERTICAL_SPEED:
+		animated_body.frame = 0
+		animated_hair.frame = 0
+	elif velocity.y < -APEX_THRESHOLD:
+		animated_body.frame = 1  # 減速上升
+		animated_hair.frame = 1
+	elif abs(velocity.y) <= APEX_THRESHOLD:
+		animated_body.frame = 2  # 最高點滯空過渡
+		animated_hair.frame = 2
+	elif velocity.y < FAST_VERTICAL_SPEED:
+		animated_body.frame = 3  # 開始下落
+		animated_hair.frame = 3
+	else:
+		animated_body.frame = 4  # 快速下落
+		animated_hair.frame = 4
+	return
