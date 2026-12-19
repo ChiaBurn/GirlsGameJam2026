@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://5e21k72hdc83"]
 
 [ext_resource type="Texture2D" uid="uid://gm4cao2jy2gc" path="res://sprites/Black-swan-sprite.png" id="1_3vyb7"]
-[ext_resource type="Script" uid="uid://dwi4sv3su4wh7" path="res://scripts/player.gd" id="1_qhqgy"]
+[ext_resource type="Script" uid="uid://dwi4sv3su4wh7" path="res://scripts/Player.gd" id="1_qhqgy"]
 [ext_resource type="Texture2D" uid="uid://ca4qywihuelm0" path="res://sprites/Black-Swan-hair.png" id="2_qhqgy"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qhqgy"]
@@ -264,7 +264,8 @@ animations = [{
 radius = 5.0
 height = 26.0
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1239246995]
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1239246995 groups=["player"]]
+collision_layer = 2
 script = ExtResource("1_qhqgy")
 DOUBLE_JUMP_VELOCITY = -250.0
 

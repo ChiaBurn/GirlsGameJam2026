@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dk33lw77kepgl"]
+
+[ext_resource type="Script" uid="uid://qdcythqxny0b" path="res://scripts/ShadowZone.gd" id="1_31cvu"]
+[ext_resource type="Texture2D" uid="uid://bcfvjjdco2wmd" path="res://sprites/test-shadow.png" id="1_sga4i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_31cvu"]
+size = Vector2(64, 17)
+
+[node name="ShadowZone" type="Area2D" unique_id=1781630569]
+collision_mask = 2
+script = ExtResource("1_31cvu")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=712631924]
+texture = ExtResource("1_sga4i")
+region_enabled = true
+region_rect = Rect2(0, 6, 64, 5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=4027164]
+position = Vector2(0, -5.5)
+shape = SubResource("RectangleShape2D_31cvu")

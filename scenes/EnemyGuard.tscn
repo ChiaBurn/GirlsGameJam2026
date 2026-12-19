@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://c63lder13a2xu"]
+
+[ext_resource type="Texture2D" uid="uid://dhf3iydam0c53" path="res://sprites/guide1.png" id="1_bb62w"]
+[ext_resource type="Script" uid="uid://dmy1sdm02vwlp" path="res://scripts/Enemy.gd" id="1_l5tw2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bb62w"]
+size = Vector2(16, 42)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nd4ew"]
+size = Vector2(44, 42)
+
+[node name="EnemyGuard" type="CharacterBody2D" unique_id=1101894001]
+script = ExtResource("1_l5tw2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=805683418]
+texture = ExtResource("1_bb62w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=206406954]
+position = Vector2(2, 11)
+shape = SubResource("RectangleShape2D_bb62w")
+
+[node name="VisionArea" type="Area2D" parent="." unique_id=1553235496]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VisionArea" unique_id=1181059529]
+position = Vector2(-29, 11)
+shape = SubResource("RectangleShape2D_nd4ew")
+debug_color = Color(0.959601, 0.18759468, 0.20400098, 0.41960785)

@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://6a2k8pvdsm7w"]
+
+[ext_resource type="Script" uid="uid://duel4kemcq3m0" path="res://scripts/LetterPopup.gd" id="1_8gb3v"]
+[ext_resource type="FontFile" uid="uid://bxel3oj52hlfl" path="res://assets/fonts/NotoSansTC-Bold.otf" id="2_tb4lh"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_8gb3v"]
+font = ExtResource("2_tb4lh")
+font_size = 30
+
+[node name="LetterUILayer" type="CanvasLayer" unique_id=326384939]
+
+[node name="LetterPopup" type="Control" parent="." unique_id=548332129]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8gb3v")
+
+[node name="Panel" type="Panel" parent="LetterPopup" unique_id=291836954]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = -425.0
+offset_right = 450.0
+offset_bottom = 425.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ContentLabel" type="Label" parent="LetterPopup/Panel" unique_id=1017936842]
+custom_minimum_size = Vector2(800, 750)
+custom_maximum_size = Vector2(800, 750)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.5
+offset_top = 48.5
+offset_right = -9.5
+offset_bottom = -48.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "一連串文字AAAABBBBBCCCC123124一連串文字一連串文字一連串文字一連串文字一連串文字一連串文字一連串文字一連串文字換行
+換行
+換行
+換行"
+label_settings = SubResource("LabelSettings_8gb3v")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
