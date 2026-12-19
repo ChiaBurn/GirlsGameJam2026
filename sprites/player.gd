@@ -26,8 +26,8 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 
-	move_and_slide()
 	update_animation()
+	move_and_slide()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact"):
@@ -40,3 +40,13 @@ func update_animation() -> void:
 		visuals.scale.x = 1.0 if direction > 0 else -1.0
 		
 	
+	if is_on_floor():
+		if velocity.x == 0:
+			animated_body.play("idle")
+			animated_hair.play("idle")
+		else:
+			animated_body.play("move")
+			animated_hair.play("move")
+	else:
+		pass	
+		

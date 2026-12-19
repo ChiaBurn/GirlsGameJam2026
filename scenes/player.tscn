@@ -189,7 +189,7 @@ script = ExtResource("1_g2els")
 [node name="Hair" type="AnimatedSprite2D" parent="Visuals" unique_id=920219121]
 position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_y4r1p")
-animation = &"air"
+animation = &"move"
 autoplay = "idle"
 
 [node name="Body" type="AnimatedSprite2D" parent="Visuals" unique_id=1283242056]
