@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://bt4lnhq2vm46j"]
+
+[ext_resource type="Texture2D" uid="uid://bqheankst40u7" path="res://sprites/background/scene_01/black_swan_scene_01_full_dusk.png" id="1_j6ckq"]
+[ext_resource type="PackedScene" uid="uid://5e21k72hdc83" path="res://scenes/Player.tscn" id="2_n3aif"]
+[ext_resource type="Texture2D" uid="uid://b0tsh0sv3lu3i" path="res://sprites/black_swan_platform.png" id="3_be7t8"]
+[ext_resource type="PackedScene" uid="uid://qeavq48ircum" path="res://scenes/temp_platform.tscn" id="4_y8bbw"]
+[ext_resource type="PackedScene" uid="uid://1g2hci5kqyxm" path="res://scenes/temp_block.tscn" id="5_8h58n"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_w7c3h"]
+
+[node name="Level" type="Node2D" unique_id=857548622]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1023472099]
+position = Vector2(89, -110)
+texture = ExtResource("1_j6ckq")
+
+[node name="CharacterBody2D" parent="." unique_id=1239246995 instance=ExtResource("2_n3aif")]
+position = Vector2(-558, -11)
+JUMP_VELOCITY = -300.0
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=386785656]
+position = Vector2(0, -33)
+zoom = Vector2(4, 4)
+limit_bottom = 120
+position_smoothing_enabled = true
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=744674427]
+
+[node name="Sprite2D" type="Sprite2D" parent="Floor" unique_id=49005530]
+position = Vector2(900, 1)
+scale = Vector2(30.86169, 0.7895407)
+texture = ExtResource("3_be7t8")
+region_enabled = true
+region_rect = Rect2(13, 16, 102, 7)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1478671236]
+shape = SubResource("WorldBoundaryShape2D_w7c3h")
+
+[node name="TempPlatform" parent="." unique_id=813486978 instance=ExtResource("4_y8bbw")]
+position = Vector2(-349, -72)
+
+[node name="TempPlatform2" parent="." unique_id=287240371 instance=ExtResource("4_y8bbw")]
+position = Vector2(-461, -40)
+
+[node name="TempPlatform3" parent="." unique_id=837565973 instance=ExtResource("4_y8bbw")]
+position = Vector2(-72, -188)
+
+[node name="TempPlatform4" parent="." unique_id=1004520540 instance=ExtResource("4_y8bbw")]
+position = Vector2(-347, -186)
+
+[node name="TempPlatform5" parent="." unique_id=148207559 instance=ExtResource("4_y8bbw")]
+position = Vector2(-172, -188)
+
+[node name="TempPlatform6" parent="." unique_id=1200081973 instance=ExtResource("4_y8bbw")]
+position = Vector2(230, -188)
+
+[node name="TempBlock" parent="." unique_id=1434329316 instance=ExtResource("5_8h58n")]
+position = Vector2(70, -13)
+
+[node name="TempBlock2" parent="." unique_id=583530150 instance=ExtResource("5_8h58n")]
+position = Vector2(-266, -14)
+
+[node name="TempPlatform7" parent="." unique_id=1361330088 instance=ExtResource("4_y8bbw")]
+position = Vector2(30, -188)
+
+[node name="TempBlock4" parent="." unique_id=1171335475 instance=ExtResource("5_8h58n")]
+position = Vector2(70, -39)
+
+[node name="TempPlatform8" parent="." unique_id=1987401415 instance=ExtResource("4_y8bbw")]
+position = Vector2(-70, -74)
+
+[node name="TempPlatform9" parent="." unique_id=1147870184 instance=ExtResource("4_y8bbw")]
+position = Vector2(-431, -116)
+
+[node name="TempPlatform10" parent="." unique_id=548882346 instance=ExtResource("4_y8bbw")]
+position = Vector2(-514, -161)
+
+[node name="TempBlock5" parent="." unique_id=1643617166 instance=ExtResource("5_8h58n")]
+position = Vector2(11, -90)
+
+[node name="TempPlatform11" parent="." unique_id=1757062782 instance=ExtResource("4_y8bbw")]
+position = Vector2(33, -74)
+
+[node name="TempPlatform12" parent="." unique_id=852822470 instance=ExtResource("4_y8bbw")]
+position = Vector2(185, -43)
+
+[node name="TempPlatform13" parent="." unique_id=252231130 instance=ExtResource("4_y8bbw")]
+position = Vector2(132, -188)
+
+[node name="TempPlatform14" parent="." unique_id=1203700091 instance=ExtResource("4_y8bbw")]
+position = Vector2(310, -79)
+
+[node name="TempPlatform15" parent="." unique_id=634327059 instance=ExtResource("4_y8bbw")]
+position = Vector2(-172, -75)
+
+[node name="TempPlatform16" parent="." unique_id=836230333 instance=ExtResource("4_y8bbw")]
+position = Vector2(375, -162)
+
+[node name="TempPlatform17" parent="." unique_id=500004370 instance=ExtResource("4_y8bbw")]
+position = Vector2(487, -81)
+
+[node name="TempPlatform18" parent="." unique_id=1939643271 instance=ExtResource("4_y8bbw")]
+position = Vector2(590, -81)
+
+[node name="TempPlatform19" parent="." unique_id=749141076 instance=ExtResource("4_y8bbw")]
+position = Vector2(731, -39)
+
+[node name="TempBlock3" parent="." unique_id=1276980053 instance=ExtResource("5_8h58n")]
+position = Vector2(489, -16)
+
+[node name="TempBlock6" parent="." unique_id=1248355150 instance=ExtResource("5_8h58n")]
+position = Vector2(489, -45)
+
+[node name="TempPlatform20" parent="." unique_id=536467277 instance=ExtResource("4_y8bbw")]
+position = Vector2(671, -125)
+
+[node name="TempPlatform21" parent="." unique_id=1967238849 instance=ExtResource("4_y8bbw")]
+position = Vector2(531, -142)

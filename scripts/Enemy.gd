@@ -10,12 +10,10 @@ func _ready() -> void:
 	vision_area.body_exited.connect(_on_vision_body_exited)
 
 func _on_vision_body_entered(body: Node2D) -> void:
-	print("_on_vision_body_entered")
 	if body.is_in_group("player"):
 		player_in_sight = body
 
 func _on_vision_body_exited(body: Node2D) -> void:
-	print("_on_vision_body_exited")
 	if body == player_in_sight:
 		player_in_sight = null
 		lose_player()

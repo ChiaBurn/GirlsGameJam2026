@@ -1,68 +1,68 @@
 [gd_scene format=3 uid="uid://bxwvh01qiytew"]
 
-[ext_resource type="PackedScene" uid="uid://5e21k72hdc83" path="res://scenes/player.tscn" id="1_2q6dc"]
-[ext_resource type="PackedScene" uid="uid://6a2k8pvdsm7w" path="res://scenes/LetterPopup.tscn" id="1_8c41q"]
-[ext_resource type="Texture2D" uid="uid://b2ogylh6mtkm4" path="res://sprites/test-background.png" id="1_ppgk2"]
-[ext_resource type="PackedScene" uid="uid://qeavq48ircum" path="res://scenes/temp_platform.tscn" id="2_w7c3h"]
-[ext_resource type="PackedScene" uid="uid://1g2hci5kqyxm" path="res://scenes/temp_block.tscn" id="4_2r41h"]
-[ext_resource type="Texture2D" uid="uid://b0tsh0sv3lu3i" path="res://sprites/black_swan_platform.png" id="5_klq6b"]
-[ext_resource type="PackedScene" uid="uid://bfuvek4aggk5s" path="res://scenes/ReadableItem.tscn" id="6_2r41h"]
-[ext_resource type="PackedScene" uid="uid://dk33lw77kepgl" path="res://scenes/ShadowZone.tscn" id="7_klq6b"]
-[ext_resource type="PackedScene" uid="uid://c63lder13a2xu" path="res://scenes/EnemyGuard.tscn" id="8_b121j"]
+[ext_resource type="PackedScene" uid="uid://6a2k8pvdsm7w" path="res://scenes/LetterPopup.tscn" id="1_2eouu"]
+[ext_resource type="Texture2D" uid="uid://b2ogylh6mtkm4" path="res://sprites/test-background.png" id="2_rccsh"]
+[ext_resource type="Texture2D" uid="uid://b0tsh0sv3lu3i" path="res://sprites/black_swan_platform.png" id="3_ax7ne"]
+[ext_resource type="PackedScene" uid="uid://qeavq48ircum" path="res://scenes/temp_platform.tscn" id="4_sv41r"]
+[ext_resource type="PackedScene" uid="uid://1g2hci5kqyxm" path="res://scenes/temp_block.tscn" id="5_m0xki"]
+[ext_resource type="PackedScene" uid="uid://bfuvek4aggk5s" path="res://scenes/ReadableItem.tscn" id="6_xe3hh"]
+[ext_resource type="PackedScene" uid="uid://dk33lw77kepgl" path="res://scenes/ShadowZone.tscn" id="7_p6oy6"]
+[ext_resource type="PackedScene" uid="uid://c63lder13a2xu" path="res://scenes/EnemyGuard.tscn" id="8_opqd1"]
+[ext_resource type="PackedScene" uid="uid://5e21k72hdc83" path="res://scenes/Player.tscn" id="9_xyj84"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_w7c3h"]
 
 [node name="Level" type="Node2D" unique_id=857548622]
 
-[node name="LetterUILayer" parent="." unique_id=326384939 instance=ExtResource("1_8c41q")]
+[node name="LetterUILayer" parent="." unique_id=326384939 instance=ExtResource("1_2eouu")]
 
 [node name="TestBackground" type="Sprite2D" parent="." unique_id=493168947]
 position = Vector2(259, -100)
-texture = ExtResource("1_ppgk2")
+texture = ExtResource("2_rccsh")
 
 [node name="Floor" type="StaticBody2D" parent="." unique_id=744674427]
 
 [node name="Sprite2D" type="Sprite2D" parent="Floor" unique_id=49005530]
 position = Vector2(900, 1)
 scale = Vector2(30.86169, 0.7895407)
-texture = ExtResource("5_klq6b")
+texture = ExtResource("3_ax7ne")
 region_enabled = true
 region_rect = Rect2(13, 16, 102, 7)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1478671236]
 shape = SubResource("WorldBoundaryShape2D_w7c3h")
 
-[node name="TempPlatform" parent="." unique_id=813486978 instance=ExtResource("2_w7c3h")]
+[node name="TempPlatform" parent="." unique_id=813486978 instance=ExtResource("4_sv41r")]
 position = Vector2(-261, -135)
 
-[node name="TempPlatform2" parent="." unique_id=287240371 instance=ExtResource("2_w7c3h")]
+[node name="TempPlatform2" parent="." unique_id=287240371 instance=ExtResource("4_sv41r")]
 position = Vector2(-1, -25)
 
-[node name="TempPlatform3" parent="." unique_id=837565973 instance=ExtResource("2_w7c3h")]
+[node name="TempPlatform3" parent="." unique_id=837565973 instance=ExtResource("4_sv41r")]
 position = Vector2(-94, -103)
 
-[node name="TempPlatform4" parent="." unique_id=1004520540 instance=ExtResource("2_w7c3h")]
+[node name="TempPlatform4" parent="." unique_id=1004520540 instance=ExtResource("4_sv41r")]
 position = Vector2(146, -98)
 
-[node name="TempPlatform3" parent="TempPlatform4" unique_id=1994091365 instance=ExtResource("2_w7c3h")]
+[node name="TempPlatform3" parent="TempPlatform4" unique_id=1994091365 instance=ExtResource("4_sv41r")]
 position = Vector2(-88, 37)
 
-[node name="TempPlatform5" parent="." unique_id=148207559 instance=ExtResource("2_w7c3h")]
+[node name="TempPlatform5" parent="." unique_id=148207559 instance=ExtResource("4_sv41r")]
 position = Vector2(207, -129)
 
-[node name="TempPlatform6" parent="." unique_id=1200081973 instance=ExtResource("2_w7c3h")]
+[node name="TempPlatform6" parent="." unique_id=1200081973 instance=ExtResource("4_sv41r")]
 position = Vector2(265, -160)
 
-[node name="TempBlock" parent="." unique_id=1434329316 instance=ExtResource("4_2r41h")]
+[node name="TempBlock" parent="." unique_id=1434329316 instance=ExtResource("5_m0xki")]
 position = Vector2(-216, -39)
 
-[node name="TempBlock2" parent="." unique_id=583530150 instance=ExtResource("4_2r41h")]
+[node name="TempBlock2" parent="." unique_id=583530150 instance=ExtResource("5_m0xki")]
 position = Vector2(-216, -14)
 
-[node name="TempBlock3" parent="." unique_id=1440362410 instance=ExtResource("4_2r41h")]
+[node name="TempBlock3" parent="." unique_id=1440362410 instance=ExtResource("5_m0xki")]
 position = Vector2(-216, -65)
 
-[node name="ReadableItem" parent="." unique_id=765401795 instance=ExtResource("6_2r41h")]
+[node name="ReadableItem" parent="." unique_id=765401795 instance=ExtResource("6_xe3hh")]
 position = Vector2(92, -78)
 letter_content = "「所有天鵝都屬於國王！這是不對的！」
 
@@ -70,16 +70,16 @@ letter_content = "「所有天鵝都屬於國王！這是不對的！」
 天鵝是國王的，那黑天鵝呢？
 "
 
-[node name="ShadowZone" parent="." unique_id=1781630569 instance=ExtResource("7_klq6b")]
+[node name="ShadowZone" parent="." unique_id=1781630569 instance=ExtResource("7_p6oy6")]
 position = Vector2(254, -3)
 
-[node name="EnemyGuard" parent="." unique_id=1101894001 instance=ExtResource("8_b121j")]
+[node name="EnemyGuard" parent="." unique_id=1101894001 instance=ExtResource("8_opqd1")]
 position = Vector2(143, -135)
 
-[node name="EnemyGuard2" parent="." unique_id=1710974370 instance=ExtResource("8_b121j")]
+[node name="EnemyGuard2" parent="." unique_id=1710974370 instance=ExtResource("8_opqd1")]
 position = Vector2(305, -34)
 
-[node name="CharacterBody2D" parent="." unique_id=1239246995 instance=ExtResource("1_2q6dc")]
+[node name="CharacterBody2D" parent="." unique_id=1239246995 instance=ExtResource("9_xyj84")]
 position = Vector2(-107, -21)
 JUMP_VELOCITY = -300.0
 
