@@ -20,16 +20,6 @@
 position = Vector2(259, -100)
 texture = ExtResource("1_ppgk2")
 
-[node name="CharacterBody2D" parent="." unique_id=1239246995 instance=ExtResource("1_2q6dc")]
-position = Vector2(-107, -21)
-JUMP_VELOCITY = -300.0
-
-[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=386785656]
-position = Vector2(0, -33)
-zoom = Vector2(4, 4)
-limit_bottom = 120
-position_smoothing_enabled = true
-
 [node name="Floor" type="StaticBody2D" parent="." unique_id=744674427]
 
 [node name="Sprite2D" type="Sprite2D" parent="Floor" unique_id=49005530]
@@ -74,6 +64,11 @@ position = Vector2(-216, -65)
 
 [node name="ReadableItem" parent="." unique_id=765401795 instance=ExtResource("6_2r41h")]
 position = Vector2(92, -78)
+letter_content = "「所有天鵝都屬於國王！這是不對的！」
+
+這就是侍衛看守的秘密......？
+天鵝是國王的，那黑天鵝呢？
+"
 
 [node name="ShadowZone" parent="." unique_id=1781630569 instance=ExtResource("7_klq6b")]
 position = Vector2(254, -3)
@@ -83,3 +78,13 @@ position = Vector2(143, -135)
 
 [node name="EnemyGuard2" parent="." unique_id=1710974370 instance=ExtResource("8_b121j")]
 position = Vector2(305, -34)
+
+[node name="CharacterBody2D" parent="." unique_id=1239246995 instance=ExtResource("1_2q6dc")]
+position = Vector2(-107, -21)
+JUMP_VELOCITY = -300.0
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=386785656]
+position = Vector2(0, -33)
+zoom = Vector2(4, 4)
+limit_bottom = 120
+position_smoothing_enabled = true
