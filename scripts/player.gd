@@ -47,32 +47,33 @@ func update_animation() -> void:
 	
 	if is_on_floor():
 		if velocity.x == 0:
-			animated_body.play("idle")
-			animated_hair.play("idle")
+			play_character_animation("idle")
 		else:
-			animated_body.play("move")
-			animated_hair.play("move")
+			play_character_animation("move")
 	else:
 		update_jump_animation()
 
 
 func update_jump_animation() -> void:	
-	animated_body.play("jump")
-	animated_hair.play("jump")
+	play_character_animation("jump")
 	
 	if velocity.y < -FAST_VERTICAL_SPEED:
-		animated_body.frame = 0
-		animated_hair.frame = 0
+		set_character_fram(0)
 	elif velocity.y < -APEX_THRESHOLD:
-		animated_body.frame = 1  # 減速上升
-		animated_hair.frame = 1
+		set_character_fram(1)
 	elif abs(velocity.y) <= APEX_THRESHOLD:
-		animated_body.frame = 2  # 最高點滯空過渡
-		animated_hair.frame = 2
+		set_character_fram(2)
 	elif velocity.y < FAST_VERTICAL_SPEED:
-		animated_body.frame = 3  # 開始下落
-		animated_hair.frame = 3
+		set_character_fram(3)
 	else:
-		animated_body.frame = 4  # 快速下落
-		animated_hair.frame = 4
+		set_character_fram(4)
 	return
+
+func play_character_animation(animationName: String) -> void:
+	animated_body.play(animationName)
+	animated_hair.play(animationName)
+	
+func set_character_fram(frameIndex: int) -> void:
+	animated_body.frame = frameIndex
+	animated_hair.frame = frameIndex
+	
