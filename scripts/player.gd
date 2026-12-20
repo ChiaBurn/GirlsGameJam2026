@@ -7,6 +7,15 @@ extends CharacterBody2D
 @export var COYOTE_TIME: float = 0.12
 @export var ENEMY_COLLISION_LAYER: int = 3 # 敵人所在的物理圖層編號（地板 1、玩家 2、敵人 3）
 
+@export_group("Dash")
+@export var DASH_SPEED: float = 420.0
+@export var DASH_DURATION: float = 0.10
+@export var DASH_COOLDOWN: float = 0.65
+@export var DASH_AIR_CONTROL: bool = false
+@export var DASH_PASS_THROUGH_ENEMIES: bool = true
+@export var DASH_GRANT_BRIEF_INVULN: bool = true
+@export var DASH_BRIEF_INVULN_DURATION: float = 0.18
+
 @export_group("Hurt / Knockback / Invulnerability")
 @export var KNOCKBACK_SPEED_X: float = 220.0
 @export var KNOCKBACK_VELOCITY_Y: float = -180.0
@@ -29,6 +38,11 @@ var hide_state: HideState = HideState.NONE
 var jump_count: int = 0
 var coyote_timer: float = 0.0
 var shadow_zone_count: int = 0
+
+var dash_timer: float = 0.0
+var dash_cooldown_timer: float = 0.0
+var dash_dir: float = 1.0
+var dash_disabled_enemy_collision: bool = false
 
 var knockback_timer: float = 0.0
 var invuln_timer: float = 0.0
@@ -53,16 +67,18 @@ func _find_camera() -> void:
 func _physics_process(delta: float) -> void:
 	_update_hurt_timers(delta)
 	_update_camera_shake(delta)
+	_update_dash_timers(delta)
 
-	# 1. 重力、土狼時間與走下平台判定
-	if is_on_floor():
-		jump_count = 0
-		coyote_timer = COYOTE_TIME
-	else:
-		velocity += get_gravity() * delta
-		coyote_timer -= delta
-		if jump_count == 0 and coyote_timer <= 0.0:
-			jump_count = 1
+	# 1. 重力、土狼時間與走下平台判定（衝刺期間暫停重力）
+	if dash_timer <= 0.0:
+		if is_on_floor():
+			jump_count = 0
+			coyote_timer = COYOTE_TIME
+		else:
+			velocity += get_gravity() * delta
+			coyote_timer -= delta
+			if jump_count == 0 and coyote_timer <= 0.0:
+				jump_count = 1
 
 	# 2. 彈開期間：保留彈開速度，不被一般移動覆蓋
 	if knockback_timer > 0.0:
@@ -70,14 +86,27 @@ func _physics_process(delta: float) -> void:
 		update_animation()
 		return
 
-	# 3. 閱讀信件，或正在播放「進入/退出躲藏(3幀過渡)」時，完全凍結移動與跳躍
+	# 3. 衝刺期間：鎖定水平衝刺速度，垂直速度歸零
+	if dash_timer > 0.0:
+		velocity.y = 0.0
+		if DASH_AIR_CONTROL:
+			var steer := Input.get_axis("move_left", "move_right")
+			if steer != 0.0:
+				dash_dir = signf(steer)
+				visuals.scale.x = dash_dir
+		velocity.x = dash_dir * DASH_SPEED
+		move_and_slide()
+		update_animation()
+		return
+
+	# 4. 閱讀信件，或正在播放「進入/退出躲藏(3幀過渡)」時，完全凍結移動與跳躍
 	if GameManager.is_reading_popup or hide_state == HideState.ENTERING or hide_state == HideState.EXITING:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		move_and_slide()
 		update_animation()
 		return
 
-	# 4. 隱蔽潛行狀態（HideState.HIDING）：可緩慢移動、不可跳躍、不可走出陰影區
+	# 5. 隱蔽潛行狀態（HideState.HIDING）：可緩慢移動、不可跳躍、不可走出陰影區
 	if hide_state == HideState.HIDING:
 		var hide_dir := Input.get_axis("move_left", "move_right")
 		if hide_dir != 0.0:
@@ -95,7 +124,7 @@ func _physics_process(delta: float) -> void:
 		update_animation()
 		return
 
-	# 5. 正常狀態下的跳躍邏輯
+	# 6. 正常狀態下的跳躍邏輯
 	var current_max_jumps: int = 2 if GameManager.has_ability("double_jump") else 1
 	if Input.is_action_just_pressed("jump") and jump_count < current_max_jumps:
 		if jump_count == 0:
@@ -105,7 +134,7 @@ func _physics_process(delta: float) -> void:
 		jump_count += 1
 		coyote_timer = 0.0
 
-	# 6. 正常狀態下的水平移動
+	# 7. 正常狀態下的水平移動
 	var direction := Input.get_axis("move_left", "move_right")
 	if direction != 0.0:
 		velocity.x = direction * SPEED
@@ -119,6 +148,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	if GameManager.is_reading_popup or knockback_timer > 0.0:
 		return
 
+	if InputMap.has_action("dash") and event.is_action_pressed("dash"):
+		if _can_dash():
+			_start_dash()
+			get_viewport().set_input_as_handled()
+			return
+
 	if event.is_action_pressed("interact"):
 		if hide_state == HideState.HIDING:
 			start_unhiding()
@@ -126,6 +161,64 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif hide_state == HideState.NONE and shadow_zone_count > 0 and is_on_floor():
 			start_hiding()
 			get_viewport().set_input_as_handled()
+
+# --- Dash 短衝刺 ---
+func _can_dash() -> bool:
+	if not GameManager.has_ability("dash"):
+		return false
+	if dash_timer > 0.0 or dash_cooldown_timer > 0.0:
+		return false
+	if hide_state == HideState.ENTERING or hide_state == HideState.EXITING:
+		return false
+	return true
+
+func _start_dash() -> void:
+	# 若正在隱蔽中發動 Dash，先退出隱蔽狀態
+	if hide_state == HideState.HIDING:
+		hide_state = HideState.NONE
+		set_enemy_collision_enabled(true)
+		if invuln_timer <= 0.0:
+			visuals.modulate = Color.WHITE
+
+	var input_axis := Input.get_axis("move_left", "move_right")
+	if absf(input_axis) > 0.01:
+		dash_dir = signf(input_axis)
+	else:
+		dash_dir = -1.0 if visuals.scale.x < 0.0 else 1.0
+
+	visuals.scale.x = dash_dir
+	dash_timer = DASH_DURATION
+	dash_cooldown_timer = DASH_COOLDOWN
+	velocity.y = 0.0
+	velocity.x = dash_dir * DASH_SPEED
+
+	if DASH_PASS_THROUGH_ENEMIES and get_collision_mask_value(ENEMY_COLLISION_LAYER):
+		dash_disabled_enemy_collision = true
+		set_enemy_collision_enabled(false)
+
+	if DASH_GRANT_BRIEF_INVULN:
+		invuln_timer = maxf(invuln_timer, DASH_BRIEF_INVULN_DURATION)
+
+	if invuln_timer <= 0.0:
+		visuals.modulate = Color(0.85, 0.92, 1.0, 0.9)
+
+func _update_dash_timers(delta: float) -> void:
+	if dash_cooldown_timer > 0.0:
+		dash_cooldown_timer = maxf(0.0, dash_cooldown_timer - delta)
+
+	if dash_timer > 0.0:
+		dash_timer = maxf(0.0, dash_timer - delta)
+		if dash_timer == 0.0:
+			_end_dash()
+
+func _end_dash() -> void:
+	if dash_disabled_enemy_collision:
+		dash_disabled_enemy_collision = false
+		if hide_state == HideState.NONE:
+			set_enemy_collision_enabled(true)
+
+	if invuln_timer <= 0.0:
+		_restore_visual_modulate()
 
 # --- 受傷 / 彈開 / 閃爍 / 鏡頭震動 ---
 func take_damage(knockback_dir: Vector2 = Vector2.ZERO, source_pos: Vector2 = Vector2.ZERO) -> void:
@@ -136,6 +229,10 @@ func take_damage(knockback_dir: Vector2 = Vector2.ZERO, source_pos: Vector2 = Ve
 	if hide_state != HideState.NONE:
 		hide_state = HideState.NONE
 		set_enemy_collision_enabled(true)
+
+	dash_timer = 0.0
+	if dash_disabled_enemy_collision:
+		dash_disabled_enemy_collision = false
 
 	GameManager.damage_player(1)
 
@@ -158,10 +255,10 @@ func take_damage(knockback_dir: Vector2 = Vector2.ZERO, source_pos: Vector2 = Ve
 
 func _update_hurt_timers(delta: float) -> void:
 	if knockback_timer > 0.0:
-		knockback_timer = max(0.0, knockback_timer - delta)
+		knockback_timer = maxf(0.0, knockback_timer - delta)
 
 	if invuln_timer > 0.0:
-		invuln_timer = max(0.0, invuln_timer - delta)
+		invuln_timer = maxf(0.0, invuln_timer - delta)
 		blink_timer += delta
 		if blink_timer >= BLINK_INTERVAL:
 			blink_timer = 0.0
@@ -194,14 +291,14 @@ func _start_camera_shake(magnitude: float, duration: float) -> void:
 	if camera == null:
 		return
 	camera_base_offset = camera.offset
-	shake_timer = max(shake_timer, duration)
+	shake_timer = maxf(shake_timer, duration)
 	CAMERA_SHAKE_MAGNITUDE = magnitude
 
 func _update_camera_shake(delta: float) -> void:
 	if camera == null:
 		return
 	if shake_timer > 0.0:
-		shake_timer = max(0.0, shake_timer - delta)
+		shake_timer = maxf(0.0, shake_timer - delta)
 		var ratio: float = shake_timer / maxf(0.01, CAMERA_SHAKE_DURATION)
 		var strength: float = CAMERA_SHAKE_MAGNITUDE * ratio
 		camera.offset = camera_base_offset + Vector2(
@@ -213,6 +310,8 @@ func _update_camera_shake(delta: float) -> void:
 
 # --- 躲藏狀態切換流程 ---
 func start_hiding() -> void:
+	if dash_timer > 0.0:
+		return
 	hide_state = HideState.ENTERING
 	if invuln_timer <= 0.0:
 		visuals.modulate = Color(0.6, 0.6, 0.7, 0.85)
@@ -230,7 +329,8 @@ func _on_animation_finished() -> void:
 		hide_state = HideState.NONE
 		if invuln_timer <= 0.0:
 			visuals.modulate = Color.WHITE
-		set_enemy_collision_enabled(true)
+		if not dash_disabled_enemy_collision:
+			set_enemy_collision_enabled(true)
 
 func set_enemy_collision_enabled(enabled: bool) -> void:
 	set_collision_mask_value(ENEMY_COLLISION_LAYER, enabled)
@@ -244,7 +344,7 @@ func exit_shadow() -> void:
 	if shadow_zone_count == 0 and (hide_state == HideState.HIDING or hide_state == HideState.ENTERING):
 		start_unhiding()
 
-# 供敵人 AI 查詢（隱蔽期間或短暫無敵期間皆不可被偵測/扣血）
+# 供敵人 AI 查詢（隱蔽期間、短暫無敵期間或衝刺短暫無敵期間皆不可被偵測/扣血）
 func is_undetectable() -> bool:
 	return hide_state != HideState.NONE or invuln_timer > 0.0
 
@@ -254,7 +354,7 @@ func update_animation() -> void:
 		return
 
 	var direction := Input.get_axis("move_left", "move_right")
-	if direction != 0.0 and knockback_timer <= 0.0:
+	if direction != 0.0 and knockback_timer <= 0.0 and dash_timer <= 0.0:
 		visuals.scale.x = 1.0 if direction > 0.0 else -1.0
 
 	if hide_state == HideState.HIDING:
