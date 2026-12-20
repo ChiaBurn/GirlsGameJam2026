@@ -75,7 +75,7 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yp2li"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ok0ra"]
-size = Vector2(9.5, 16.5)
+size = Vector2(29.5, 20)
 
 [node name="EnemyDog" type="CharacterBody2D" unique_id=1137646141]
 collision_layer = 4
@@ -95,7 +95,7 @@ position = Vector2(0, 6)
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="VisionArea" unique_id=987723865]
-position = Vector2(-14.75, 1.75)
+position = Vector2(-4.75, 0)
 shape = SubResource("RectangleShape2D_ok0ra")
 debug_color = Color(0.94711775, 0.21030328, 0.25676292, 0.41960785)
 

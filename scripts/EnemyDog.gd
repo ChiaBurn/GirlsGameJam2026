@@ -4,8 +4,7 @@ extends CharacterBody2D
 @export var alert_speed: float = 140.0
 @export var initial_facing: int = -1 # 預設面向 -1（左）
 @export var sprite_faces_left: bool = true # 若狗素材原本朝右，請改為 false
-@export var vision_offset_x: float = 32.0 # 視野區中心相對角色原點的水平距離
-@export var vision_faces_left: bool = true # 若編輯器中 VisionArea 原本在左側，請維持 true
+@export var vision_faces_left: bool = true # 編輯器中紅框若往左凸出，維持 true；往右凸出改 false
 @export var turn_pause_duration: float = 0.6 # 轉向前的停頓秒數
 @export var turn_cooldown: float = 0.2
 @export var floor_check_offset_x: float = 18.0
@@ -25,14 +24,20 @@ var pending_turn: bool = false
 var player_in_sight: Node2D = null
 var is_alerted: bool = false
 
+var vision_base_x: float = 0.0
+var vision_base_scale_x: float = 1.0
+
 func _ready() -> void:
 	facing = -1 if initial_facing < 0 else 1
-	_apply_facing()
-	_play_anim("idle")
 
 	if vision_area != null:
+		vision_base_x = vision_area.position.x
+		vision_base_scale_x = absf(vision_area.scale.x) if not is_zero_approx(vision_area.scale.x) else 1.0
 		vision_area.body_entered.connect(_on_vision_body_entered)
 		vision_area.body_exited.connect(_on_vision_body_exited)
+
+	_apply_facing()
+	_play_anim("idle")
 
 	if floor_check != null:
 		floor_check.enabled = true
@@ -120,9 +125,11 @@ func _apply_facing() -> void:
 	if sprite != null:
 		sprite.flip_h = not is_moving_left if sprite_faces_left else is_moving_left
 	if vision_area != null:
-		vision_area.scale = Vector2.ONE
-		var side: float = (-1.0 if is_moving_left else 1.0) if vision_faces_left else (1.0 if is_moving_left else -1.0)
-		vision_area.position.x = side * abs(vision_offset_x)
+		# 編輯器中紅框朝左（vision_faces_left = true）時：向左走維持正倍率，向右走翻轉為負倍率
+		var flip_sign: float = (1.0 if is_moving_left else -1.0) if vision_faces_left else (-1.0 if is_moving_left else 1.0)
+		vision_area.scale.x = flip_sign * vision_base_scale_x
+		if absf(vision_base_x) > 0.5:
+			vision_area.position.x = flip_sign * absf(vision_base_x)
 	if floor_check != null:
 		floor_check.position = Vector2(facing * floor_check_offset_x, floor_check_offset_y)
 		floor_check.target_position = Vector2(0.0, floor_check_depth)

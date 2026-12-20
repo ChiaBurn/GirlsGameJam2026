@@ -7,7 +7,7 @@
 size = Vector2(16, 42)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nd4ew"]
-size = Vector2(30, 42)
+size = Vector2(46, 42)
 
 [node name="EnemyGuard" type="CharacterBody2D" unique_id=1101894001]
 collision_layer = 4
@@ -33,7 +33,7 @@ shape = SubResource("RectangleShape2D_bb62w")
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="VisionArea" unique_id=1181059529]
-position = Vector2(-22, 11)
+position = Vector2(-14, 11)
 shape = SubResource("RectangleShape2D_nd4ew")
 debug_color = Color(0.959601, 0.18759468, 0.20400098, 0.41960785)
 
