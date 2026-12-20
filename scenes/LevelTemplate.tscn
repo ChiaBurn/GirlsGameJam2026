@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://cu7upsguy1c2t"]
 
-[ext_resource type="Texture2D" uid="uid://bqheankst40u7" path="res://sprites/background/scene_01/black_swan_scene_01_full_dusk.png" id="1_7efph"]
+[ext_resource type="Texture2D" uid="uid://du7x0fk7s6vqq" path="res://sprites/background/scene_01/black_swan_scene_01_full_dusk_long.png" id="1_avgnc"]
 [ext_resource type="Texture2D" uid="uid://dyh8nvowc00la" path="res://sprites/tilemaps/Black_Grass_front.png" id="2_2xh61"]
 [ext_resource type="Texture2D" uid="uid://bvbhiip3na7y0" path="res://sprites/tilemaps/Black_Tile_Front.png" id="3_avgnc"]
 [ext_resource type="PackedScene" uid="uid://5e21k72hdc83" path="res://scenes/Player.tscn" id="4_y7ql2"]
@@ -1186,10 +1186,11 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_u6uwc")
 sources/1 = SubResource("TileSetAtlasSource_u01fw")
 
-[node name="LevelTemplate" type="Node2D" unique_id=1070181083]
+[node name="Level" type="Node2D" unique_id=1070181083]
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1679831306]
-texture = ExtResource("1_7efph")
+position = Vector2(0, -60)
+texture = ExtResource("1_avgnc")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=327438889]
 use_parent_material = true
@@ -1197,15 +1198,15 @@ tile_map_data = PackedByteArray("AADV/wcAAAABAAIAAADW/wcAAAABAAIAAADX/wcAAAABAAI
 tile_set = SubResource("TileSet_8n02c")
 
 [node name="Player" parent="." unique_id=1239246995 instance=ExtResource("4_y7ql2")]
-position = Vector2(-594, 91)
+position = Vector2(-174, -73)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=758376430]
-position = Vector2(0, -63)
+position = Vector2(0, -40)
 zoom = Vector2(5, 5)
 limit_left = -690
 limit_top = -250
 limit_right = 690
-limit_bottom = 250
+limit_bottom = 140
 position_smoothing_enabled = true
 
 [node name="LetterUILayer" parent="." unique_id=326384939 instance=ExtResource("5_2xh61")]
