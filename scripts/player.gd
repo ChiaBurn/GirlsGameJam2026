@@ -5,11 +5,20 @@ extends CharacterBody2D
 @export var JUMP_VELOCITY: float = -250.0
 @export var DOUBLE_JUMP_VELOCITY: float = -220.0
 @export var COYOTE_TIME: float = 0.12
-@export var ENEMY_COLLISION_LAYER: int = 3 # 敵人所在的物理圖層編號（請依你的專案設定調整）
+@export var ENEMY_COLLISION_LAYER: int = 3 # 敵人所在的物理圖層編號（地板 1、玩家 2、敵人 3）
 
-@onready var visuals = $Visuals
-@onready var animated_body = $Visuals/Body
-@onready var animated_hair = $Visuals/Hair
+@export_group("Hurt / Knockback / Invulnerability")
+@export var KNOCKBACK_SPEED_X: float = 220.0
+@export var KNOCKBACK_VELOCITY_Y: float = -180.0
+@export var KNOCKBACK_DURATION: float = 0.18
+@export var INVULN_DURATION: float = 1.0
+@export var BLINK_INTERVAL: float = 0.08
+@export var CAMERA_SHAKE_MAGNITUDE: float = 7.0
+@export var CAMERA_SHAKE_DURATION: float = 0.22
+
+@onready var visuals: Node2D = $Visuals
+@onready var animated_body: AnimatedSprite2D = $Visuals/Body
+@onready var animated_hair: AnimatedSprite2D = $Visuals/Hair
 
 const APEX_THRESHOLD: float = 60.0
 const FAST_VERTICAL_SPEED: float = 170.0
@@ -21,11 +30,30 @@ var jump_count: int = 0
 var coyote_timer: float = 0.0
 var shadow_zone_count: int = 0
 
+var knockback_timer: float = 0.0
+var invuln_timer: float = 0.0
+var blink_timer: float = 0.0
+var blink_hidden: bool = false
+
+var camera: Camera2D = null
+var camera_base_offset: Vector2 = Vector2.ZERO
+var shake_timer: float = 0.0
+
 func _ready() -> void:
-	# 監聽動畫播放完畢訊號，用來銜接 hide -> hide-idle 以及 unhide -> idle
+	if not is_in_group("player"):
+		add_to_group("player")
 	animated_body.animation_finished.connect(_on_animation_finished)
+	call_deferred("_find_camera")
+
+func _find_camera() -> void:
+	camera = get_viewport().get_camera_2d()
+	if camera != null:
+		camera_base_offset = camera.offset
 
 func _physics_process(delta: float) -> void:
+	_update_hurt_timers(delta)
+	_update_camera_shake(delta)
+
 	# 1. 重力、土狼時間與走下平台判定
 	if is_on_floor():
 		jump_count = 0
@@ -36,34 +64,38 @@ func _physics_process(delta: float) -> void:
 		if jump_count == 0 and coyote_timer <= 0.0:
 			jump_count = 1
 
-	# 2. 閱讀信件，或正在播放「進入/退出躲藏(3幀過渡)」時，完全凍結移動與跳躍
+	# 2. 彈開期間：保留彈開速度，不被一般移動覆蓋
+	if knockback_timer > 0.0:
+		move_and_slide()
+		update_animation()
+		return
+
+	# 3. 閱讀信件，或正在播放「進入/退出躲藏(3幀過渡)」時，完全凍結移動與跳躍
 	if GameManager.is_reading_popup or hide_state == HideState.ENTERING or hide_state == HideState.EXITING:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		move_and_slide()
 		update_animation()
 		return
 
-	# 3. 隱蔽潛行狀態（HideState.HIDING）：可緩慢移動、不可跳躍、不可走出陰影區
+	# 4. 隱蔽潛行狀態（HideState.HIDING）：可緩慢移動、不可跳躍、不可走出陰影區
 	if hide_state == HideState.HIDING:
-		var direction := Input.get_axis("move_left", "move_right")
-		if direction:
-			velocity.x = direction * HIDE_SPEED
+		var hide_dir := Input.get_axis("move_left", "move_right")
+		if hide_dir != 0.0:
+			velocity.x = hide_dir * HIDE_SPEED
 		else:
 			velocity.x = move_toward(velocity.x, 0, HIDE_SPEED)
-		
-		# 記錄移動前的位置，防止走出陰影邊界
+
 		var prev_pos := global_position
 		move_and_slide()
-		
-		# 強制更新物理重疊判定，若這一步踏出了陰影區，立刻退回原位！
+
 		if shadow_zone_count <= 0:
 			global_position = prev_pos
 			velocity.x = 0.0
-			
+
 		update_animation()
 		return
 
-	# 4. 正常狀態下的跳躍邏輯
+	# 5. 正常狀態下的跳躍邏輯
 	var current_max_jumps: int = 2 if GameManager.has_ability("double_jump") else 1
 	if Input.is_action_just_pressed("jump") and jump_count < current_max_jumps:
 		if jump_count == 0:
@@ -73,9 +105,9 @@ func _physics_process(delta: float) -> void:
 		jump_count += 1
 		coyote_timer = 0.0
 
-	# 5. 正常狀態下的水平移動
+	# 6. 正常狀態下的水平移動
 	var direction := Input.get_axis("move_left", "move_right")
-	if direction:
+	if direction != 0.0:
 		velocity.x = direction * SPEED
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
@@ -84,24 +116,107 @@ func _physics_process(delta: float) -> void:
 	update_animation()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if GameManager.is_reading_popup:
+	if GameManager.is_reading_popup or knockback_timer > 0.0:
 		return
 
 	if event.is_action_pressed("interact"):
 		if hide_state == HideState.HIDING:
-			# 隱蔽中再次按互動鍵 -> 播放 3 幀 unhide 動畫
 			start_unhiding()
 			get_viewport().set_input_as_handled()
 		elif hide_state == HideState.NONE and shadow_zone_count > 0 and is_on_floor():
-			# 在陰影區且著地 -> 播放 3 幀 hide 動畫
 			start_hiding()
 			get_viewport().set_input_as_handled()
+
+# --- 受傷 / 彈開 / 閃爍 / 鏡頭震動 ---
+func take_damage(knockback_dir: Vector2 = Vector2.ZERO, source_pos: Vector2 = Vector2.ZERO) -> void:
+	if is_undetectable() or invuln_timer > 0.0:
+		return
+
+	# 若正在躲藏中因意外觸發，先退出隱蔽並恢復敵人碰撞
+	if hide_state != HideState.NONE:
+		hide_state = HideState.NONE
+		set_enemy_collision_enabled(true)
+
+	GameManager.damage_player(1)
+
+	# 計算彈開方向
+	var dir := knockback_dir
+	if dir.length_squared() < 0.001:
+		var side := -1.0 if source_pos.x > global_position.x else 1.0
+		dir = Vector2(side, -0.5).normalized()
+
+	velocity.x = sign(dir.x) * KNOCKBACK_SPEED_X if dir.x != 0.0 else 0.0
+	velocity.y = min(KNOCKBACK_VELOCITY_Y, dir.y * abs(KNOCKBACK_VELOCITY_Y))
+
+	knockback_timer = KNOCKBACK_DURATION
+	invuln_timer = INVULN_DURATION
+	blink_timer = 0.0
+	blink_hidden = true
+
+	_start_camera_shake(CAMERA_SHAKE_MAGNITUDE, CAMERA_SHAKE_DURATION)
+	_apply_hurt_blink_modulate()
+
+func _update_hurt_timers(delta: float) -> void:
+	if knockback_timer > 0.0:
+		knockback_timer = max(0.0, knockback_timer - delta)
+
+	if invuln_timer > 0.0:
+		invuln_timer = max(0.0, invuln_timer - delta)
+		blink_timer += delta
+		if blink_timer >= BLINK_INTERVAL:
+			blink_timer = 0.0
+			blink_hidden = not blink_hidden
+			_apply_hurt_blink_modulate()
+
+		if invuln_timer == 0.0:
+			blink_hidden = false
+			_restore_visual_modulate()
+
+func _apply_hurt_blink_modulate() -> void:
+	if visuals == null:
+		return
+	if blink_hidden:
+		visuals.modulate = Color(1.0, 0.45, 0.45, 0.35)
+	else:
+		visuals.modulate = Color(1.0, 0.75, 0.75, 1.0)
+
+func _restore_visual_modulate() -> void:
+	if visuals == null:
+		return
+	if hide_state != HideState.NONE:
+		visuals.modulate = Color(0.6, 0.6, 0.7, 0.85)
+	else:
+		visuals.modulate = Color.WHITE
+
+func _start_camera_shake(magnitude: float, duration: float) -> void:
+	if camera == null:
+		_find_camera()
+	if camera == null:
+		return
+	camera_base_offset = camera.offset
+	shake_timer = max(shake_timer, duration)
+	CAMERA_SHAKE_MAGNITUDE = magnitude
+
+func _update_camera_shake(delta: float) -> void:
+	if camera == null:
+		return
+	if shake_timer > 0.0:
+		shake_timer = max(0.0, shake_timer - delta)
+		var ratio: float = shake_timer / maxf(0.01, CAMERA_SHAKE_DURATION)
+		var strength: float = CAMERA_SHAKE_MAGNITUDE * ratio
+		camera.offset = camera_base_offset + Vector2(
+			randf_range(-strength, strength),
+			randf_range(-strength, strength)
+		)
+		if shake_timer == 0.0:
+			camera.offset = camera_base_offset
 
 # --- 躲藏狀態切換流程 ---
 func start_hiding() -> void:
 	hide_state = HideState.ENTERING
-	visuals.modulate = Color(0.6, 0.6, 0.7, 0.85)
-	set_enemy_collision_enabled(false) # 關閉與敵人的物理碰撞
+	if invuln_timer <= 0.0:
+		visuals.modulate = Color(0.6, 0.6, 0.7, 0.85)
+	set_enemy_collision_enabled(false)
 	play_character_animation("hide")
 
 func start_unhiding() -> void:
@@ -113,10 +228,10 @@ func _on_animation_finished() -> void:
 		hide_state = HideState.HIDING
 	elif animated_body.animation == "unhide" and hide_state == HideState.EXITING:
 		hide_state = HideState.NONE
-		visuals.modulate = Color.WHITE
-		set_enemy_collision_enabled(true) # 恢復與敵人的物理碰撞
+		if invuln_timer <= 0.0:
+			visuals.modulate = Color.WHITE
+		set_enemy_collision_enabled(true)
 
-# 控制是否會與敵人發生實體碰撞
 func set_enemy_collision_enabled(enabled: bool) -> void:
 	set_collision_mask_value(ENEMY_COLLISION_LAYER, enabled)
 
@@ -126,24 +241,22 @@ func enter_shadow() -> void:
 
 func exit_shadow() -> void:
 	shadow_zone_count = max(0, shadow_zone_count - 1)
-	# 萬一陰影是動態消失或移動的，確保角色不會卡在無陰影的地方
 	if shadow_zone_count == 0 and (hide_state == HideState.HIDING or hide_state == HideState.ENTERING):
 		start_unhiding()
 
-# 供敵人 AI 查詢（包含過渡動畫期間也算不可被偵測）
+# 供敵人 AI 查詢（隱蔽期間或短暫無敵期間皆不可被偵測/扣血）
 func is_undetectable() -> bool:
-	return hide_state != HideState.NONE
+	return hide_state != HideState.NONE or invuln_timer > 0.0
 
 # --- 動畫控制 ---
 func update_animation() -> void:
-	# 正在播放 3 幀 hide 或 unhide 過渡動畫時，不覆蓋動畫狀態
 	if hide_state == HideState.ENTERING or hide_state == HideState.EXITING:
 		return
 
 	var direction := Input.get_axis("move_left", "move_right")
-	if direction != 0:
-		visuals.scale.x = 1.0 if direction > 0 else -1.0
-	
+	if direction != 0.0 and knockback_timer <= 0.0:
+		visuals.scale.x = 1.0 if direction > 0.0 else -1.0
+
 	if hide_state == HideState.HIDING:
 		if abs(velocity.x) < 1.0:
 			play_character_animation("hide-idle")
@@ -152,7 +265,7 @@ func update_animation() -> void:
 		return
 
 	if is_on_floor():
-		if velocity.x == 0:
+		if abs(velocity.x) < 1.0:
 			play_character_animation("idle")
 		else:
 			play_character_animation("move")
@@ -161,7 +274,7 @@ func update_animation() -> void:
 
 func update_jump_animation() -> void:
 	play_character_animation("jump")
-	
+
 	if velocity.y < -FAST_VERTICAL_SPEED:
 		set_character_frame(0)
 	elif velocity.y < -APEX_THRESHOLD:
