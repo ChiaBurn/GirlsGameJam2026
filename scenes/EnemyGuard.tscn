@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c63lder13a2xu"]
 
 [ext_resource type="Texture2D" uid="uid://dhf3iydam0c53" path="res://sprites/guide1.png" id="1_bb62w"]
-[ext_resource type="Script" uid="uid://dmy1sdm02vwlp" path="res://scripts/Enemy.gd" id="1_l5tw2"]
+[ext_resource type="Script" uid="uid://dmy1sdm02vwlp" path="res://scripts/EnemyGuard.gd" id="1_l5tw2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bb62w"]
 size = Vector2(16, 42)
@@ -10,7 +10,17 @@ size = Vector2(16, 42)
 size = Vector2(44, 42)
 
 [node name="EnemyGuard" type="CharacterBody2D" unique_id=1101894001]
+collision_layer = 4
 script = ExtResource("1_l5tw2")
+patrol_speed = null
+alert_speed = null
+initial_facing = null
+sprite_faces_left = null
+vision_faces_left = null
+turn_cooldown = null
+floor_check_offset_x = null
+floor_check_offset_y = null
+floor_check_depth = null
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=805683418]
 texture = ExtResource("1_bb62w")
@@ -26,3 +36,7 @@ collision_mask = 2
 position = Vector2(-29, 11)
 shape = SubResource("RectangleShape2D_nd4ew")
 debug_color = Color(0.959601, 0.18759468, 0.20400098, 0.41960785)
+
+[node name="FloorCheck" type="RayCast2D" parent="." unique_id=1438497264]
+position = Vector2(-16, 0)
+target_position = Vector2(0, 48)

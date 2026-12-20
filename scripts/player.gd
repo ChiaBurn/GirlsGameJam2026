@@ -5,7 +5,7 @@ extends CharacterBody2D
 @export var JUMP_VELOCITY: float = -250.0
 @export var DOUBLE_JUMP_VELOCITY: float = -220.0
 @export var COYOTE_TIME: float = 0.12
-@export var ENEMY_COLLISION_LAYER: int = 2 # 敵人所在的物理圖層編號（請依你的專案設定調整）
+@export var ENEMY_COLLISION_LAYER: int = 3 # 敵人所在的物理圖層編號（請依你的專案設定調整）
 
 @onready var visuals = $Visuals
 @onready var animated_body = $Visuals/Body
