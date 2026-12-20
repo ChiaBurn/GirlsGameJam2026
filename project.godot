@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="GirlsGameJam2026"
-run/main_scene="uid://cgq33tygn3p7p"
+run/main_scene="uid://c342fii8xe6au"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 
