@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bcfvjjdco2wmd"
-path="res://.godot/imported/test-shadow.png-59dfbd81ec267589d4405ad6a2545d13.ctex"
+uid="uid://sjqcq5dn0bd0"
+path="res://.godot/imported/Dog.png-ed38e0ee328bbffa2d4d1491bcd89bbd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/test-shadow.png"
-dest_files=["res://.godot/imported/test-shadow.png-59dfbd81ec267589d4405ad6a2545d13.ctex"]
+source_file="res://sprites/enemies/Dog.png"
+dest_files=["res://.godot/imported/Dog.png-ed38e0ee328bbffa2d4d1491bcd89bbd.ctex"]
 
 [params]
 

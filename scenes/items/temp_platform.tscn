@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://qeavq48ircum"]
 
-[ext_resource type="Texture2D" uid="uid://b0tsh0sv3lu3i" path="res://sprites/black_swan_platform.png" id="1_geesh"]
+[ext_resource type="Texture2D" uid="uid://b0tsh0sv3lu3i" path="res://sprites/items/black_swan_platform.png" id="1_geesh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_geesh"]
 size = Vector2(102, 7)

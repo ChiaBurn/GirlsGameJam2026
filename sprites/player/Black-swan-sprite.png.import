@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://sjqcq5dn0bd0"
-path="res://.godot/imported/Dog.png-5ea8e0721af7aa62e19da872fe051e63.ctex"
+uid="uid://gm4cao2jy2gc"
+path="res://.godot/imported/Black-swan-sprite.png-db056ff572834e91aa97b872adeaafee.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/Dog.png"
-dest_files=["res://.godot/imported/Dog.png-5ea8e0721af7aa62e19da872fe051e63.ctex"]
+source_file="res://sprites/player/Black-swan-sprite.png"
+dest_files=["res://.godot/imported/Black-swan-sprite.png-db056ff572834e91aa97b872adeaafee.ctex"]
 
 [params]
 

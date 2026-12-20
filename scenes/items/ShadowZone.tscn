@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dk33lw77kepgl"]
 
 [ext_resource type="Script" uid="uid://qdcythqxny0b" path="res://scripts/ShadowZone.gd" id="1_31cvu"]
-[ext_resource type="Texture2D" uid="uid://bcfvjjdco2wmd" path="res://sprites/test-shadow.png" id="1_sga4i"]
+[ext_resource type="Texture2D" uid="uid://bcfvjjdco2wmd" path="res://sprites/items/test-shadow.png" id="1_sga4i"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_31cvu"]
 size = Vector2(64, 17)

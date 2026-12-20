@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bvbhiip3na7y0" path="res://sprites/tilemaps/Black_Tile_Front.png" id="3_avgnc"]
 [ext_resource type="PackedScene" uid="uid://5e21k72hdc83" path="res://scenes/Player.tscn" id="4_y7ql2"]
 [ext_resource type="PackedScene" uid="uid://6a2k8pvdsm7w" path="res://scenes/LetterPopup.tscn" id="5_2xh61"]
-[ext_resource type="PackedScene" uid="uid://bfuvek4aggk5s" path="res://scenes/ReadableItem.tscn" id="6_avgnc"]
+[ext_resource type="PackedScene" uid="uid://bfuvek4aggk5s" path="res://scenes/items/ReadableItem.tscn" id="6_avgnc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u6uwc"]
 texture = ExtResource("2_2xh61")

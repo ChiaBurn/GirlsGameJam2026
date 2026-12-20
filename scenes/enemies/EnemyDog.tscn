@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bqrbxtyy0f3xm"]
 
 [ext_resource type="Script" uid="uid://dlu7j2eo7e0un" path="res://scripts/EnemyDog.gd" id="1_6pyaj"]
-[ext_resource type="Texture2D" uid="uid://sjqcq5dn0bd0" path="res://sprites/Dog.png" id="1_qa3au"]
+[ext_resource type="Texture2D" uid="uid://sjqcq5dn0bd0" path="res://sprites/enemies/Dog.png" id="1_qa3au"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6pyaj"]
 atlas = ExtResource("1_qa3au")
