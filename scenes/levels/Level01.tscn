@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://c342fii8xe6au"]
 
+[ext_resource type="Script" uid="uid://cdyruiw74gbno" path="res://scripts/level_01.gd" id="1_dxxhj"]
 [ext_resource type="Texture2D" uid="uid://du7x0fk7s6vqq" path="res://sprites/background/scene_01/black_swan_scene_01_full_dusk_long.png" id="1_kchta"]
 [ext_resource type="Texture2D" uid="uid://dyh8nvowc00la" path="res://sprites/tilemaps/Black_Grass_front.png" id="2_6l7v6"]
 [ext_resource type="Texture2D" uid="uid://bvbhiip3na7y0" path="res://sprites/tilemaps/Black_Tile_Front.png" id="3_5wrfj"]
@@ -9,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://c63lder13a2xu" path="res://scenes/enemies/EnemyGuard.tscn" id="7_5wrfj"]
 [ext_resource type="PackedScene" uid="uid://bqrbxtyy0f3xm" path="res://scenes/enemies/EnemyDog.tscn" id="8_6kq4m"]
 [ext_resource type="PackedScene" uid="uid://dk33lw77kepgl" path="res://scenes/items/ShadowZone.tscn" id="9_dthn1"]
+[ext_resource type="AudioStream" uid="uid://c85ifcaspcw0t" path="res://assets/music/work_05_black_swan_prologue Export 2.mp3" id="11_dr6w0"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u6uwc"]
 texture = ExtResource("2_6l7v6")
@@ -1189,7 +1191,11 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_u6uwc")
 sources/1 = SubResource("TileSetAtlasSource_u01fw")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dr6w0"]
+size = Vector2(43, 87)
+
 [node name="LevelTemplate" type="Node2D" unique_id=1070181083]
+script = ExtResource("1_dxxhj")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=866818887]
 position = Vector2(0, -60)
@@ -1290,3 +1296,17 @@ position = Vector2(-405, -80)
 
 [node name="ShadowZone6" parent="." unique_id=1388207731 instance=ExtResource("9_dthn1")]
 position = Vector2(-6, -125)
+
+[node name="Scene2" type="Area2D" parent="." unique_id=2138769330]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Scene2" unique_id=1096855452]
+position = Vector2(629, 69)
+shape = SubResource("RectangleShape2D_dr6w0")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=223681659]
+stream = ExtResource("11_dr6w0")
+autoplay = true
+parameters/looping = true
+
+[connection signal="body_entered" from="Scene2" to="." method="_on_scene_2_body_entered"]
