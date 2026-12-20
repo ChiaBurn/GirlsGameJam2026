@@ -2,19 +2,34 @@
 
 [ext_resource type="Script" uid="uid://qdcythqxny0b" path="res://scripts/ShadowZone.gd" id="1_31cvu"]
 [ext_resource type="Texture2D" uid="uid://bcfvjjdco2wmd" path="res://sprites/items/test-shadow.png" id="1_sga4i"]
+[ext_resource type="Texture2D" uid="uid://ur4pb8je06i" path="res://sprites/items/black_swan_scene_02_item_candle_long.png" id="2_1r8l3"]
+[ext_resource type="Texture2D" uid="uid://4ywomyx2mmlm" path="res://sprites/items/black_swan_scene_02_item_candle_long_nolight.png" id="3_2c70r"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_31cvu"]
-size = Vector2(64, 17)
+size = Vector2(55, 17)
 
 [node name="ShadowZone" type="Area2D" unique_id=1781630569]
 collision_mask = 2
 script = ExtResource("1_31cvu")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=712631924]
+[node name="ShadowVisual" type="Sprite2D" parent="." unique_id=712631924]
 texture = ExtResource("1_sga4i")
 region_enabled = true
 region_rect = Rect2(0, 6, 64, 5)
 
+[node name="CandleOffSprite" type="Sprite2D" parent="." unique_id=2125185866]
+visible = false
+position = Vector2(0, -18.5)
+texture = ExtResource("3_2c70r")
+region_enabled = true
+region_rect = Rect2(0, 19, 32, 45)
+
+[node name="CandleOnSprite" type="Sprite2D" parent="." unique_id=1539773057]
+position = Vector2(0, -18.5)
+texture = ExtResource("2_1r8l3")
+region_enabled = true
+region_rect = Rect2(0, 19, 32, 45)
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=4027164]
-position = Vector2(0, -5.5)
+position = Vector2(0.5, -5.5)
 shape = SubResource("RectangleShape2D_31cvu")
